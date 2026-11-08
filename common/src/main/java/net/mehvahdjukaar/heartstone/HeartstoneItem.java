@@ -65,11 +65,16 @@ public class HeartstoneItem extends Item {
         if (getHeartstoneId(stack) == null && level instanceof ServerLevel serverLevel) {
             stack.set(Heartstone.HEARTSTONE_ID.get(), HeartstoneData.getNewId(serverLevel));
         }
-        if (isCracked(stack) && (level.getGameTime() + 1) % 40 == 0 && entity instanceof Player p) {
-            if (getBoundPlayer(p, stack, false) != null) {
+        if (entity instanceof Player p) mendCrackIfBound(stack, p);
+    }
+
+    //trinket and curio slots never call inventoryTick
+    public static void mendCrackIfBound(ItemStack stack, Player player) {
+        if (isCracked(stack) && (player.level().getGameTime() + 1) % 40 == 0) {
+            if (getBoundPlayer(player, stack, false) != null) {
                 stack.remove(Heartstone.CRACKED.get());
-                entity.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 0.7f);
-                entity.playSound(SoundEvents.ALLAY_ITEM_TAKEN, 1.1f, 1.2f);
+                player.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 0.7f);
+                player.playSound(SoundEvents.ALLAY_ITEM_TAKEN, 1.1f, 1.2f);
             }
         }
     }

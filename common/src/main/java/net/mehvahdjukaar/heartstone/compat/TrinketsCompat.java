@@ -13,4 +13,9 @@ public class TrinketsCompat {
     public static List<ItemStack> getHeartstones(Player player) {
         throw new AssertionError();
     }
+
+    @PlatformImpl
+    public static void registerTrinket() {
+        throw new AssertionError();
+    }
 }

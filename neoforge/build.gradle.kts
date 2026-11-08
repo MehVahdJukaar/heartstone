@@ -14,7 +14,7 @@ dependencies {
     accessTransformers("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}")
 
     // Mirror of common deps
-    modCompileOnly("curse.maven:curios-309927:4581099")
+    modCompileOnly("top.theillusivec4.curios:curios-neoforge:9.2.2+1.21.1:api")
 }
 
 sourceSets.named("main") {

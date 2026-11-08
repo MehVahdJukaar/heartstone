@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.heartstone;
 
 import com.mojang.serialization.Codec;
+import net.mehvahdjukaar.heartstone.compat.TrinketsCompat;
 import net.mehvahdjukaar.moonlight.api.events.IDropItemOnDeathEvent;
 import net.mehvahdjukaar.moonlight.api.events.MoonlightEventsHelper;
 import net.mehvahdjukaar.moonlight.api.map.MapDataRegistry;
@@ -117,6 +118,8 @@ public class Heartstone {
         MapDataRegistry.addDynamicServerMarkersEvent(Heartstone::getDynamicDecorations);
 
         MoonlightEventsHelper.addListener(Heartstone::onPlayerDeath, IDropItemOnDeathEvent.class);
+
+        if (TRINKETS) PlatHelper.addCommonSetup(TrinketsCompat::registerTrinket);
     }
 
     public static final HolderRef<MLMapDecorationType<?, ?>> HEARTSTONE_MARKER =

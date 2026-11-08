@@ -41,6 +41,7 @@ public class HeartstoneForge {
         FireworkStarRecipe.SHAPE_INGREDIENT = CompoundIngredient.of(
                 FireworkStarRecipe.SHAPE_INGREDIENT,
                 Ingredient.of(Items.AMETHYST_SHARD));
+        if (Heartstone.CURIO) HeartstoneCurio.register();
     }
 
     public static void clientSetup() {

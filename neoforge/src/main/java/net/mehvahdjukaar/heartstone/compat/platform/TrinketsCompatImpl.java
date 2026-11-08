@@ -10,4 +10,7 @@ public class TrinketsCompatImpl {
     public static List<ItemStack> getHeartstones(Player player) {
         return List.of();
     }
+
+    public static void registerTrinket() {
+    }
 }

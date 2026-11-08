@@ -1,3 +1,3 @@
-- fixed map icon
-- fixed heartstones crafted in a crafter or modded crafting tables not getting an id
-- fixed heartstones not fitting in the curios charm slot
+- fixed autocrafters not assigning an id
+- fixed some data files
+- improved trinkets compat
