@@ -61,6 +61,10 @@ public class HeartstoneItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
+        //modded crafting tables and autocrafters often never call onCraftedBy.  tbh this is their bug... safety net i guess
+        if (getHeartstoneId(stack) == null && level instanceof ServerLevel serverLevel) {
+            stack.set(Heartstone.HEARTSTONE_ID.get(), HeartstoneData.getNewId(serverLevel));
+        }
         if (isCracked(stack) && (level.getGameTime() + 1) % 40 == 0 && entity instanceof Player p) {
             if (getBoundPlayer(p, stack, false) != null) {
                 stack.remove(Heartstone.CRACKED.get());
@@ -157,8 +161,8 @@ public class HeartstoneItem extends Item {
     }
 
     @Override
-    public void onCraftedBy(ItemStack pStack, Level pLevel, Player pPlayer) {
-        super.onCraftedBy(pStack, pLevel, pPlayer);
+    public void onCraftedPostProcess(ItemStack pStack, Level pLevel) {
+        super.onCraftedPostProcess(pStack, pLevel);
         if (getHeartstoneId(pStack) == null && pLevel instanceof ServerLevel serverLevel) {
             pStack.set(Heartstone.HEARTSTONE_ID.get(), HeartstoneData.getNewId(serverLevel));
         }
