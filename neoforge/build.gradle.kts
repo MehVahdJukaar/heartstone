@@ -8,13 +8,14 @@ neoforge {
 }
 
 val moonlight_version: String by extra
+val curios_version: String by extra
 
 dependencies {
     modImplementation("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}")
     accessTransformers("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}")
 
     // Mirror of common deps
-    modCompileOnly("top.theillusivec4.curios:curios-neoforge:9.2.2+1.21.1:api")
+    modCompileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")
 }
 
 sourceSets.named("main") {
